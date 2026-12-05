@@ -1,26 +1,33 @@
-# get_next_line
+# 📖 get_next_line — lire un fichier progressivement
 
-Get_next_line - 2021 (Common Core)
+> Une ligne à la fois, même lorsque les données arrivent par petits morceaux.
 
-- Actual Status : validated.
-- Result : 115% (26/02/2021).
+![Aperçu du projet get_next_line](./gnl.png)
 
-[Watch](https://youtu.be/pvmtqcQu4J0)
+## 🎯 Le défi
 
-<img width="438" alt="Capture d’écran 2023-10-03 à 17 00 30" src="https://github.com/malatinipro/get_next_line/assets/77189438/8d743cc8-2c51-4f36-9bca-25284b625a7c">
+`get_next_line` lit depuis un descripteur de fichier et renvoie la prochaine ligne disponible. L’appelant répète la fonction jusqu’à la fin du fichier. Le tampon peut être petit, la ligne peut être longue, et plusieurs descripteurs peuvent être ouverts en même temps.
+
+Le projet est une bonne porte d’entrée vers les entrées/sorties Unix : on ne suppose pas qu’un seul `read` suffit, et il faut conserver ce qui a déjà été lu au-delà de la ligne courante.
+
+## 🧠 Notions travaillées
+
+- descripteurs de fichiers et appels `read`;
+- lecture incrémentale et gestion de l’EOF;
+- état conservé entre deux appels;
+- allocations, chaînes et libération des tampons;
+- gestion de plusieurs descripteurs dans la partie bonus.
+
+## 🛠️ Compiler et vérifier
 
 ```sh
-# To run the project
 make
-
-# To check the norminette
-make norminette
-
-# To run the tester
 make test
+make norminette
 ```
 
-⚠️ Disclamer :
-The project requirements' have been updated since I validated it.
+Le dépôt inclut un testeur avec des scénarios de fichiers vides, de dernière ligne sans `\n` et de lectures sur plusieurs descripteurs.
 
-I updated the code to fit the "norminette v3", moved the files and added some github workflows to test it automatically.
+## 📅 Repère historique
+
+Projet indiqué comme réalisé en **2021**; l’ancien README note **115 %** et une validation au **26 février 2021**, tandis que les en-têtes des sources sont postérieurs. La date exacte est donc à confirmer. Le sujet de 42 a changé depuis. Une révision ultérieure a réorganisé les fichiers et aligné le style sur la Norminette v3; le nom `get_next_line_deprecated` signale cette différence de contexte.
