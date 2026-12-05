@@ -24,3 +24,7 @@ make test
 The project requirements' have been updated since I validated it.
 
 I updated the code to fit the "norminette v3", moved the files and added some github workflows to test it automatically.
+
+## Windows
+
+Use [WSL 2 with Ubuntu 24.04](WINDOWS.md) to build and run this POSIX project on Windows.
