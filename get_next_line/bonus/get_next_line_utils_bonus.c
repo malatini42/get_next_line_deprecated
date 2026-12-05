@@ -12,6 +12,31 @@
 
 #include "./include/get_next_line_bonus.h"
 
+int	ft_read_buffer(int fd, char **stash)
+{
+	char	*buffer;
+	char	*joined;
+	int		bytes_read;
+
+	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!buffer)
+		return (ERROR);
+	bytes_read = BUFFER_SIZE;
+	while (bytes_read != 0 && !ft_hasnewline(*stash))
+	{
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+		if (bytes_read == -1)
+			return (free(buffer), ERROR);
+		buffer[bytes_read] = '\0';
+		joined = gnl_strjoin(*stash, buffer);
+		if (!joined)
+			return (free(buffer), ERROR);
+		*stash = joined;
+	}
+	free(buffer);
+	return (bytes_read);
+}
+
 int	ft_strlen(const char *s)
 {
 	int	i;
