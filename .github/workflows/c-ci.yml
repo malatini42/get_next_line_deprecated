@@ -1,0 +1,22 @@
+name: C CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  build-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        buffer_size: [1, 2, 10, 42, 1024]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build mandatory library
+        run: make fclean all BUFFER_SIZE=${{ matrix.buffer_size }}
+      - name: Run C regression tests
+        run: make test BUFFER_SIZE=${{ matrix.buffer_size }}
+      - name: Build bonus library
+        run: make bonus BUFFER_SIZE=${{ matrix.buffer_size }}

@@ -79,31 +79,31 @@ char	*ft_prep_s(char *s)
 	return (clean_s);
 }
 
+static int	ft_extract_line(char **stash, char **line, int bytes_read)
+{
+	*line = ft_newline(*stash);
+	*stash = ft_prep_s(*stash);
+	if (!*line)
+		return (DONE);
+	if (bytes_read == 0 && !(*line)[0])
+	{
+		free(*line);
+		*line = NULL;
+		return (DONE);
+	}
+	return (SUCCESS);
+}
+
 int	get_next_line(int fd, char **line)
 {
 	static char	*s;
-	int			b_read;
-	char		*buffer;
+	int			bytes_read;
 
 	if (fd < 0 || BUFFER_SIZE < 1 || fd > 10240 || !line)
 		return (ERROR);
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-	if (!buffer)
+	*line = NULL;
+	bytes_read = ft_read_buffer(fd, &s);
+	if (bytes_read == ERROR)
 		return (ERROR);
-	b_read = BUFFER_SIZE;
-	while (b_read != 0 && !(ft_hasnewline(s)))
-	{
-		b_read = read(fd, buffer, BUFFER_SIZE);
-		if (b_read == -1)
-		{
-			free(buffer);
-			return (ERROR);
-		}
-		buffer[b_read] = '\0';
-		s = gnl_strjoin(s, buffer);
-	}
-	free(buffer);
-	*line = ft_newline(s);
-	s = ft_prep_s(s);
-	return (DONE);
+	return (ft_extract_line(&s, line, bytes_read));
 }

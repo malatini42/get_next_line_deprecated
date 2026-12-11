@@ -1,41 +1,44 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: mahautlatinis <mahautlatinis@student.42    +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2023/10/07 16:37:59 by mahautlatin       #+#    #+#              #
-#    Updated: 2023/10/07 16:38:00 by mahautlatin      ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
+CC ?= cc
+AR ?= ar
+RM ?= rm -f
+CFLAGS ?= -Wall -Wextra -Werror
+CPPFLAGS ?=
+BUFFER_SIZE ?= 10
 
-SRC = 			./get_next_line/get_next_line.c \
-				./get_next_line/get_next_line_utils.c
+NAME = libgnl.a
+BONUS_NAME = libgnl_bonus.a
+SRC = get_next_line/get_next_line.c get_next_line/get_next_line_utils.c
+SRC_BONUS = get_next_line/bonus/get_next_line_bonus.c \
+	get_next_line/bonus/get_next_line_utils_bonus.c
+OBJ = $(SRC:.c=.o)
+OBJ_BONUS = $(SRC_BONUS:.c=.o)
 
-SRC_B = 		./get_next_line/bonus/get_next_line_bonus.c \
-				./get_next_line/bonus/get_next_line_utils_bonus.c
+all: $(NAME)
 
-OBJS_DEFAULT	= ${SRC:.c=.o}
+$(NAME): $(OBJ)
+	$(AR) rcs $@ $(OBJ)
 
-OBJS_BONUS		= ${SRC_B:.c=.o}
+bonus: $(BONUS_NAME)
 
-NAME			= get_next_line
+$(BONUS_NAME): $(OBJ_BONUS)
+	$(AR) rcs $@ $(OBJ_BONUS)
 
-all:			${NAME}
-
-clean:
-				@ ${RM} ${OBJS} ${OBJSBONUS}
-				@ echo "Successfully remove object files"
-
-fclean: 		clean
-
-re: 			fclean all
-
-norminette:
-				norminette ./get_next_line
+%.o: %.c
+	$(CC) $(CPPFLAGS) $(CFLAGS) -D BUFFER_SIZE=$(BUFFER_SIZE) -c $< -o $@
 
 test:
-				cd ./tester && make && ./GNL_lover.sh
+	$(MAKE) -C tester test
 
-.PHONY:			bonus all clean fclean re
+norminette:
+	norminette get_next_line
+
+clean:
+	$(RM) $(OBJ) $(OBJ_BONUS)
+	$(MAKE) -C tester clean
+
+fclean: clean
+	$(RM) $(NAME) $(BONUS_NAME)
+
+re: fclean all
+
+.PHONY: all bonus test norminette clean fclean re
