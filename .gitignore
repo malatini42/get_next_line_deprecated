@@ -1,1 +1,9 @@
-*/*.o
+*.o
+*.a
+/.gnl-buffer-size
+/tester/test_get_next_line
+/tester/test_get_next_line_bonus
+/tester/test_streams
+/tester/test_faults
+/tester/test_invalid
+.DS_Store

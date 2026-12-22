@@ -30,7 +30,7 @@ static int	check_case(const char *content, const char **expected, int count)
 		line = NULL;
 		i++;
 	}
-	if (result == ERROR || i != count)
+	if (result != DONE || line != NULL || i != count)
 		return (free(line), fclose(file), 1);
 	return (free(line), fclose(file), 0);
 }

@@ -12,6 +12,12 @@
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
+
+# include <stdlib.h>
+# include <unistd.h>
+# include <errno.h>
+# include <stdint.h>
+
 # define ERROR -1
 # define SUCCESS 1
 # define DONE 0
@@ -19,15 +25,19 @@
 #  define BUFFER_SIZE 10
 # endif
 
-# include <stdlib.h>
-# include <limits.h>
-# include <unistd.h>
+typedef struct s_reader
+{
+	int				fd;
+	char			*data;
+	size_t			begin;
+	size_t			end;
+	size_t			capacity;
+	struct s_reader	*next;
+}	t_reader;
 
-int		ft_strlen(const char *s);
-int		ft_read_buffer(int fd, char **stash);
-char	*gnl_strjoin(char *s1, char *s2);
-int		ft_hasnewline(char *str);
-char	*ft_newline(char *s);
-char	*ft_prep_s(char *s);
 int		get_next_line(int fd, char **line);
+void	gnl_clear(int fd);
+int		gnl_read(int fd, char **line, t_reader **head);
+void	gnl_release(int fd, t_reader **head);
+
 #endif
