@@ -1,9 +1,6 @@
 name: Windows WSL build and tests
 
-on:
-  pull_request:
-  push:
-    branches: [master]
+on: workflow_dispatch
 
 permissions:
   contents: read

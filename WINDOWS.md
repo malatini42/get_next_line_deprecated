@@ -31,4 +31,5 @@ From the repository root in the Ubuntu terminal:
 make fclean all test BUFFER_SIZE=42
 ~~~
 
-The Windows-hosted WSL GitHub Actions job installs the same Ubuntu environment, then compiles the project and runs its automated checks. For graphical projects it validates the build and non-graphical tests; opening a game window still requires WSLg or another configured X server.
+The manual Windows workflow runs the same C tests under WSL. Clone from
+Ubuntu inside the Linux filesystem so Git preserves the bonus symbolic links.
